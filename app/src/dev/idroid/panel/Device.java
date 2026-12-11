@@ -22,7 +22,7 @@ enum Device {
                     + "iPhone14,7_18.6.2_22G100_Restore.ipsw",
             9178153651L,
             new String[] {"Firmware/all_flash/DeviceTree.d27ap.im4p", "043-19195-102.dmg.aea", "043-19442-102.dmg.aea"},
-            new long[] {0L, 0L, 0L},
+            new long[] {50_000L, 2_500_000_000L, 6_500_000_000L},
             new long[] {10_000_000_000L, 6_000_000_000L, 1_500_000_000L, 10_000_000L, 300_000_000L},
             40_000_000_000L, 1170f / 2532f, 1170),
     /** Apple Watch Series 9, 41 mm. Its firmware has no OS cryptex: the shared cache is on the System volume. */
