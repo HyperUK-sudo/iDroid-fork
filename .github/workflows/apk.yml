@@ -1,4 +1,4 @@
-# iOS 18.6.2 port branch: build its APK on every push.
+# iOS 18.6.2 port branch: build its APK on every push (including the current source revision).
 # Builds the Android app with every part (ikernel, fwprep, the GPU path, the speaker's driver,
 # the IPA installer and DNS bridge) on a Mac, as scripts/build-*.sh do by hand, and keeps it as the run's
 # artifact. A tag v* also puts it on that tag's release: a release made here is the latest at
