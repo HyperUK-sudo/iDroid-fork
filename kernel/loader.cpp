@@ -532,7 +532,9 @@ void map_shared_cache(const char* guest_dir) {
   }
   closedir(d);
   if (gpu::present()) {
-    if (identity::phone()) restore_metal_compositor(); else restore_replaced_words(host);
+    // The phone's iOS 27 QuartzCore restore addresses are not valid for iOS 18.
+    // Watch-specific patches still carry their own UUID-bound restore list.
+    if (!identity::phone()) restore_replaced_words(host);
   }
   patch_shared_cache_fast_svc();
   make_dynamic_region(guest_dir);
