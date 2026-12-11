@@ -17,14 +17,14 @@ import java.nio.file.Files;
  * it, absent for the phone).
  */
 enum Device {
-    PHONE("iPhone14,7", "iPhone 14", "iOS", "27.2.1", "24B156", null,
-            "https://updates.cdn-apple.com/2026FallFCS/c88fcdd7-5c0b-4f57-81f3-42fc081327fc/"
-                    + "iPhone14,7_27.2.1_24B156_Restore.ipsw",
-            11435790353L,
-            new String[] {"Firmware/all_flash/DeviceTree.d27ap.im4p", "141-09773-235.dmg.aea", "141-10327-223.dmg.aea"},
-            new long[] {51588L, 2415919104L, 8388608000L},
-            new long[] {14_487_942_246L, 7_641_786_443L, 1_500_000_000L, 10_000_000L, 300_000_000L},
-            50_000_000_000L, 1170f / 2532f, 1170),
+    PHONE("iPhone14,7", "iPhone 14", "iOS", "18.6.2", "22G100", null,
+            "https://updates.cdn-apple.com/2025SummerFCS/fullrestores/093-20981/FB2735B0-A2A2-43AB-8483-331E776BF71F/"
+                    + "iPhone14,7_18.6.2_22G100_Restore.ipsw",
+            9178153651L,
+            new String[] {"Firmware/all_flash/DeviceTree.d27ap.im4p", "043-19195-102.dmg.aea", "043-19442-102.dmg.aea"},
+            new long[] {0L, 0L, 0L},
+            new long[] {10_000_000_000L, 6_000_000_000L, 1_500_000_000L, 10_000_000L, 300_000_000L},
+            40_000_000_000L, 1170f / 2532f, 1170),
     /** Apple Watch Series 9, 41 mm. Its firmware has no OS cryptex: the shared cache is on the System volume. */
     WATCH("Watch7,1", "Apple Watch Series 9", "watchOS", "27.2", "24S118", "watch",
             "https://updates.cdn-apple.com/2026FallFCS/fullrestores/142-48899/8300757E-0764-4393-ACB8-F3B486BF7D19/"
