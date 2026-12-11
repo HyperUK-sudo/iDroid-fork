@@ -134,6 +134,7 @@ final class FirmwareDownload {
             try {
                 dir(context).mkdirs();
                 List<Member> plan = plan();
+                status.done = have(context);
                 for (Member m : plan) {
                     if (file(context, m.name).exists()) continue;
                     fetch(m);
@@ -246,8 +247,11 @@ final class FirmwareDownload {
             }
             for (int i = 0; i < device.members.length; i++)
                 if (device.members[i].equals(m.name)) {
-                    if (m.compressedSize != device.sizes[i] || (m.method != 0 && m.method != 8))
-                        throw new Failed(m.name + " is not as expected", false);
+                    if (m.method != 0 && m.method != 8)
+                        throw new Failed(m.name + " uses an unsupported ZIP method", false);
+                    // The archive is authoritative: compressed member sizes change between
+                    // iOS builds. Keep them for accurate progress and resumable downloads.
+                    device.sizes[i] = m.compressedSize;
                     plan.add(m);
                 }
             p += 46 + nameLen + extraLen + commentLen;
