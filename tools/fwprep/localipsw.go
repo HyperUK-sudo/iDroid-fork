@@ -27,7 +27,7 @@ func openLocalIPSW(f *os.File, fw firmwareSet) (*localIPSW, error) {
 	if err != nil {
 		return nil, fmt.Errorf("local IPSW must be seekable: %w", err)
 	}
-	if size != fw.ipswSize {
+	if fw.ipswSize != 0 && size != fw.ipswSize {
 		return nil, fmt.Errorf("wrong IPSW size: %d (expected %d)", size, fw.ipswSize)
 	}
 	return parseLocalIPSW(f, size, fw.members())
@@ -49,7 +49,7 @@ func parseLocalIPSW(source io.ReaderAt, size int64, members []ipswMember) (*loca
 			a.members[m.name] = f
 		}
 		f := a.members[m.name]
-		if f == nil || f.UncompressedSize64 != m.size {
+		if f == nil || (m.size != 0 && f.UncompressedSize64 != m.size) {
 			return nil, fmt.Errorf("missing or wrong-sized member %s", m.name)
 		}
 		if m.stored && (f.Method != zip.Store || f.CompressedSize64 != m.size) {
