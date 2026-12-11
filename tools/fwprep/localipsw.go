@@ -52,7 +52,7 @@ func parseLocalIPSW(source io.ReaderAt, size int64, members []ipswMember) (*loca
 		if f == nil || (m.size != 0 && f.UncompressedSize64 != m.size) {
 			return nil, fmt.Errorf("missing or wrong-sized member %s", m.name)
 		}
-		if m.stored && (f.Method != zip.Store || f.CompressedSize64 != m.size) {
+		if m.stored && (f.Method != zip.Store || (m.size != 0 && f.CompressedSize64 != m.size)) {
 			return nil, fmt.Errorf("%s is compressed; direct reading requires ZIP Store", m.name)
 		}
 	}
