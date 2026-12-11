@@ -15,14 +15,14 @@ import (
 // The IPSW and the members of it the app downloads, with their sizes unpacked: as in
 // FirmwareDownload.java, which changes with them (it has the device tree's packed size).
 const (
-	ipswSize       = 11435790353
-	systemImage    = "141-10327-223.dmg.aea"
-	systemSize     = 8388608000
-	cryptexImage   = "141-09773-235.dmg.aea"
-	cryptexSize    = 2415919104
+	ipswSize       = 9178153651
+	systemImage    = "043-19442-102.dmg.aea"
+	systemSize     = 0 // The archive's manifest is authoritative for local IPSWs.
+	cryptexImage   = "043-19195-102.dmg.aea"
+	cryptexSize    = 0
 	deviceTree     = "DeviceTree.d27ap.im4p"
 	deviceTreeDir  = "Firmware/all_flash/" // in the IPSW; the download keeps the base name
-	deviceTreeSize = 51568
+	deviceTreeSize = 0
 )
 
 // A device's firmware: its IPSW and the members of it install reads. A watch has no OS
