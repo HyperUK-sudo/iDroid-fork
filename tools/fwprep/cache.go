@@ -53,16 +53,9 @@ func branch(from, to uint64) uint32 { return 0x14000000 | uint32(((to-from)>>2)&
 // Code patches, by unslid address (a patch already made is left; expect, where given, is
 // what must be there otherwise). New ones go here; `fwprep cache -patch-only` adds them to
 // a prepared cache.
-var codePatches = []codePatch{
-	// QuartzCore: no Metal device exists, so the window server composites in software.
-	// CA::WindowServer::AccelServer::renderer() becomes a jump to Server::sw_renderer()
-	// (the CPU renderer every server carries); render_update/render_surface take whatever
-	// renderer() returns. (Where the GPU's host runs, ikernel undoes this at load:
-	// kernel/loader.cpp.)
-	{0x184301BB4, []uint32{0xD503237F}, []uint32{branch(0x184301BB4, 0x1846713D8)}},
-	// CAMetalContextCreate() waits 30 s for an IOAcceleratorES service: return NULL at once.
-	{0x1846BA540, nil, []uint32{0xD2800000, 0xD65F03C0}},
-}
+// iOS 27 QuartzCore patches are deliberately not applied to iOS 18: their
+// unslid addresses and instruction layout differ. Add only build-verified patches.
+var codePatches = []codePatch{}
 
 var le = binary.LittleEndian
 
